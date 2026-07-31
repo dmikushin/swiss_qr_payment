@@ -48,8 +48,16 @@ dependencies = [
 [project.optional-dependencies]
 # PNG output and reading a rendered bill back with swiss_qr_payment.probe.
 png = ["pymupdf>=1.23"]
+# The MCP server, including reading a rendered bill back with a real decoder.
+mcp = [
+    "mcp>=2.0",
+    "pymupdf>=1.23",
+    "pillow>=10",
+    "zxing-cpp>=2.2",
+]
 test = [
     "pytest>=8",
+    "mcp>=2.0",
     "pymupdf>=1.23",
     "pillow>=10",
     "zxing-cpp>=2.2",
@@ -58,6 +66,7 @@ test = [
 
 [project.scripts]
 swiss-qr-bill = "swiss_qr_payment.cli:main"
+swiss-qr-bill-mcp = "swiss_qr_payment.mcp_server:main"
 
 [project.urls]
 Homepage = "https://mikush.in"

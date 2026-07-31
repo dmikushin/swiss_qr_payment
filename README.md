@@ -149,6 +149,43 @@ swiss-qr-bill --make-creditor-reference 539007547034  # build an RF reference
 
 ---
 
+## MCP server: letting an agent issue bills
+
+`swiss-qr-bill-mcp` speaks the Model Context Protocol over stdio, so an agent
+can produce a payment slip itself:
+
+```json
+{
+  "mcpServers": {
+    "swiss-qr-bill": {
+      "command": "swiss-qr-bill-mcp",
+      "env": { "SWISS_QR_BILL_OUTPUT_DIR": "/srv/invoices" }
+    }
+  }
+}
+```
+
+Install it with `pip install swiss-qr-payment[mcp]`.
+`SWISS_QR_BILL_OUTPUT_DIR` confines every file the agent writes to one
+directory and refuses paths that try to leave it; without the variable, paths
+are resolved against the working directory.
+
+| Tool | What it does |
+|---|---|
+| `create_bill` | Writes a print-ready PDF, SVG or PNG and returns the path, what the slip shows, the QR payload and the symbol size |
+| `check_bill` | Same checks without writing anything, for validating a draft |
+| `make_reference` | Turns an invoice number into a QR reference or an ISO 11649 Creditor Reference with correct check digits |
+| `decode_bill` | Reads the content of a Swiss QR Code that was scanned elsewhere |
+| `read_bill` | Reads a file back: decodes the printed symbol with the same reader banking apps use and reports the page geometry and embedded fonts |
+
+`create_bill` refuses to write a bill that violates the guidelines and returns
+the offending rules instead, each quoting its chapter, so the agent can
+correct the data rather than guess.  `read_bill` closes the loop: after
+issuing a bill the agent can confirm that a scanner really sees the intended
+payment data before the file is sent to anyone.
+
+---
+
 ## Examples
 
 ```sh
@@ -164,7 +201,7 @@ foreign debtor and a "DO NOT USE FOR PAYMENT" notification into
 
 ## How the output is verified
 
-Formal verification, not eyeballing.  `pytest tests/` runs 245 checks:
+Formal verification, not eyeballing.  `pytest tests/` runs 255 checks:
 
 **Against the official artwork.** Each of the six example bills printed in the
 Style Guide is rendered, the resulting PDF is read back
@@ -184,6 +221,12 @@ of the guidelines, and the test asserts that this is detected.
 decoded with ZXing, the library behind most mobile banking scanners.  The
 decoded bytes must equal the generated payload exactly, including the largest
 possible bill and non-ASCII content.
+
+**Through a real MCP client.**  The server is driven over stdio by an actual
+client session rather than by calling its functions: the schema an agent sees,
+the transport and the structured results are what is asserted, including that
+a bill written through `create_bill` reads back through `read_bill` with the
+identical payload, and that the output directory cannot be escaped.
 
 **Across the backends.** The SVG is rasterised by an independent renderer
 (`rsvg-convert`), its symbol is decoded, and the symbol area is compared with
