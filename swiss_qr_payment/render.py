@@ -184,7 +184,13 @@ def render_svg(drawing: Drawing, font: FontFamily) -> str:
 # ---------------------------------------------------------------------------
 def render_png(drawing: Drawing, font: FontFamily, dpi: int = 300) -> bytes:
     """Rasterise the PDF rendering at ``dpi`` dots per inch."""
-    import fitz
+    try:
+        import fitz
+    except ImportError as error:  # pragma: no cover - depends on the install
+        raise ImportError(
+            "PNG output needs PyMuPDF; install it with "
+            "'pip install swiss-qr-payment[png]'"
+        ) from error
 
     document = fitz.open(stream=render_pdf(drawing, font), filetype="pdf")
     pixmap = document[0].get_pixmap(dpi=dpi, colorspace=fitz.csGRAY)

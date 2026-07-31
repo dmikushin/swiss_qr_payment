@@ -4,26 +4,49 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "swiss-qr-payment"
-version = "1.0.0"
 description = "Generator for the Swiss QR-bill (QR-Rechnung / QR-facture / QR-fattura)"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Dmitry Mikushin", email = "dmitry@kernelgen.org" }]
-keywords = ["swiss", "qr-bill", "qr-rechnung", "qr-facture", "payment", "iso-20022"]
+keywords = [
+    "swiss",
+    "qr-bill",
+    "qr-rechnung",
+    "qr-facture",
+    "qr-fattura",
+    "payment",
+    "iso-20022",
+    "six",
+]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Financial and Insurance Industry",
-    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Developers",
+    "Natural Language :: German",
+    "Natural Language :: French",
+    "Natural Language :: Italian",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Office/Business :: Financial",
+    "Topic :: Printing",
+    "Typing :: Typed",
 ]
+dynamic = ["version"]
 dependencies = [
     "segno>=1.5",
     "reportlab>=4.0",
 ]
 
 [project.optional-dependencies]
+# PNG output and reading a rendered bill back with swiss_qr_payment.probe.
 png = ["pymupdf>=1.23"]
 test = [
     "pytest>=8",
@@ -38,9 +61,17 @@ swiss-qr-bill = "swiss_qr_payment.cli:main"
 
 [project.urls]
 Homepage = "https://mikush.in"
+Source = "https://github.com/dmikushin/swiss_qr_payment"
+Issues = "https://github.com/dmikushin/swiss_qr_payment/issues"
 
 [tool.setuptools]
 packages = ["swiss_qr_payment"]
+
+[tool.setuptools.dynamic]
+version = { attr = "swiss_qr_payment.__version__" }
+
+[tool.setuptools.package-data]
+swiss_qr_payment = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
