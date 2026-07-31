@@ -281,6 +281,37 @@ python3 tools/measure_styleguide.py bill.pdf 0 --kind text
 
 ---
 
+## How this compares to the other Python packages
+
+Two packages already generate Swiss QR-bills in Python.  Both are honest
+work, and both reproduce the same deviations, because both descend from the
+same Java reference implementation, [SwissQRBill by Manuel
+Bleichenbacher](https://github.com/manuelbl/SwissQRBill), whose layout
+constants differ from the Style Guide artwork in places.
+
+Measured with `tools/measure_styleguide.py` against page 19 of the Style
+Guide, rendering the specimen printed there:
+
+| | [`qrbill`](https://pypi.org/project/qrbill/) 1.2.0 | [`swiss-qr-bill`](https://pypi.org/project/swiss-qr-bill/) 0.0.31 | this package |
+|---|---|---|---|
+| Output formats | SVG | SVG (`PDF` and `PNG` raise `NotImplementedError`) | PDF, SVG, PNG |
+| Typeface embedded | no | no | yes, in the PDF |
+| "Amount" heading, payment part | — | 7.00 mm too far left | on the artwork |
+| "Amount" heading, receipt | — | 10.00 mm too far left | on the artwork |
+| Receipt information baselines | — | 1.31 mm too high | on the artwork |
+| Blank amount field | 27 x 11 mm | — | 30 x 10 mm, as specified |
+| Blank debtor field, receipt | 52 x 25 mm | — | 52 x 20 mm, as specified |
+| Swiss QR Code | 45.8 mm | 46 mm | 46 mm |
+| Country code on a Swiss address | — | printed as `CH 8000 Seldwyla` | omitted, as the guidelines ask |
+| Checked against the artwork | no | no | every specimen, every run |
+
+The point of the table is not that the others are careless: the deviations
+are inherited, and nothing in those projects would have caught them, because
+neither compares its output with the source of truth.  That comparison is
+what this package is built around.
+
+---
+
 ## Layout reference
 
 Coordinates in millimetres, origin at the top left of the 210 × 105 mm slip.
