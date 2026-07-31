@@ -18,6 +18,12 @@ Normative sources, both published by SIX Interbank Clearing:
 | *Swiss Implementation Guidelines QR-bill*, v2.3 / v2.4 | data structure, validation rules, QR code parameters |
 | *Style Guide QR-bill*, v1.1 | print layout, typography, headings |
 
+![A generated payment part and receipt](docs/payment-part.png)
+
+*The 210 x 105 mm slip as this package renders it, here in German. It is the
+specimen printed on page 19 of the Style Guide, and the test suite compares
+the two run by run.*
+
 Every millimetre in `swiss_qr_payment/layout.py` was measured from the 1:1
 vector artwork of the Style Guide with `tools/measure_styleguide.py`, and the
 test suite compares the rendered slip against that artwork element by element.
