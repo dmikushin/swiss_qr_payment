@@ -1,0 +1,16 @@
+# Specifications published by SIX are not redistributed here.
+spec/*.pdf
+
+# Locally extracted shared libraries (see README, "Running the tests").
+vendor/
+
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Lock file of the local agent tooling, not part of the project.
+.agentura/

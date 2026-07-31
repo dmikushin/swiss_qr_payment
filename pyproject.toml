@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swiss-qr-payment"
+version = "1.0.0"
+description = "Generator for the Swiss QR-bill (QR-Rechnung / QR-facture / QR-fattura)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Dmitry Mikushin", email = "dmitry@kernelgen.org" }]
+keywords = ["swiss", "qr-bill", "qr-rechnung", "qr-facture", "payment", "iso-20022"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "segno>=1.5",
+    "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+png = ["pymupdf>=1.23"]
+test = [
+    "pytest>=8",
+    "pymupdf>=1.23",
+    "pillow>=10",
+    "zxing-cpp>=2.2",
+    "pyzbar>=0.1.9",
+]
+
+[project.scripts]
+swiss-qr-bill = "swiss_qr_payment.cli:main"
+
+[project.urls]
+Homepage = "https://mikush.in"
+
+[tool.setuptools]
+packages = ["swiss_qr_payment"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
